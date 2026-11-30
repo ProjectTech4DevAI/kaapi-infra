@@ -42,7 +42,6 @@ jobs:
           monitoring-alert-emails: ${{ secrets.MONITORING_ALERT_EMAILS }}
           monitoring-ec2-instances: ${{ secrets.MONITORING_EC2_INSTANCES }}
           lock: "false"
-          summary-note: Plan for this pull request only. Nothing is applied until it is merged and approved.
 
   comment:
     needs: plan

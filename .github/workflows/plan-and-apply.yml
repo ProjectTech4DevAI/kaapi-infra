@@ -49,7 +49,6 @@ jobs:
           ecs-security-group-ids: ${{ secrets.ECS_SECURITY_GROUP_IDS }}
           monitoring-alert-emails: ${{ secrets.MONITORING_ALERT_EMAILS }}
           monitoring-ec2-instances: ${{ secrets.MONITORING_EC2_INSTANCES }}
-          summary-note: Review the plan in the **Plan** step log, then approve the **${{ inputs.environment }}-apply** deployment to apply it.
 
       - name: Save plan
         if: steps.plan.outputs.has_changes == 'true'
