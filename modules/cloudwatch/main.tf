@@ -42,9 +42,6 @@ resource "aws_cloudwatch_metric_alarm" "ecs" {
   ok_actions    = [var.alarm_topic_arn]
 }
 
-# CloudWatch alarms for EC2 instances. CPU and status checks come from AWS
-# automatically; memory and disk only exist when the CloudWatch agent runs on
-# the instance, so those alarms are created only when cloudwatch_agent = true.
 locals {
   ec2_alarms = merge([
     for key, inst in var.ec2_instances : {
