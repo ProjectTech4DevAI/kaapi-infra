@@ -190,6 +190,11 @@ variable "vpc_public_subnets" {
   default = {}
 }
 
+variable "vpc_public_route_cidr_block" {
+  description = "Destination CIDR the public route table of vpc-main sends to the Internet Gateway, e.g. 0.0.0.0/0"
+  type        = string
+}
+
 variable "vpc_private_subnets" {
   description = "Private subnets of vpc-main, short name => { cidr_block, az }; no internet route (no NAT gateway)"
   type = map(object({

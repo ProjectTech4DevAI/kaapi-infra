@@ -10,25 +10,25 @@ output "vpc_cidr_block" {
 
 output "public_subnet_ids" {
   description = "Public subnet IDs, by short name"
-  value       = { for key, s in aws_subnet.public : key => s.id }
+  value       = module.public_subnets.subnet_ids
 }
 
 output "private_subnet_ids" {
   description = "Private subnet IDs, by short name"
-  value       = { for key, s in aws_subnet.private : key => s.id }
+  value       = module.private_subnets.subnet_ids
 }
 
 output "internet_gateway_id" {
   description = "ID of the Internet Gateway (null when there are no public subnets)"
-  value       = one(aws_internet_gateway.this[*].id)
+  value       = one(module.internet_gateway[*].id)
 }
 
 output "public_route_table_id" {
   description = "ID of the public route table (null when there are no public subnets)"
-  value       = one(aws_route_table.public[*].id)
+  value       = one(module.public_route_table[*].id)
 }
 
 output "private_route_table_id" {
   description = "ID of the private route table (null when there are no private subnets)"
-  value       = one(aws_route_table.private[*].id)
+  value       = one(module.private_route_table[*].id)
 }

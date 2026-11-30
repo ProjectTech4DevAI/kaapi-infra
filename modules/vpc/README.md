@@ -4,9 +4,17 @@ VPC with public and private subnets. Public subnets share one route table that s
 
 The Internet Gateway and route tables are created only when there is at least one subnet of that kind. Subnet `az` is the zone letter (`a`, `b`, ...) in the provider's region.
 
-| File           | Purpose                         |
-|----------------|---------------------------------|
-| main.tf        | Resources                       |
-| variables.tf   | Inputs                          |
-| outputs.tf     | Values exposed to other modules |
-| versions.tf    | Terraform / provider constraints |
+The VPC itself is defined here; the rest comes from submodules:
+
+| Folder              | Purpose                                                   |
+| ------------------- | --------------------------------------------------------- |
+| `subnet/`           | Subnets of one tier (public or private)                   |
+| `route-table/`      | A route table, its routes and its subnet associations     |
+| `internet-gateway/` | The Internet Gateway attached to the VPC                  |
+
+| File         | Purpose                          |
+| ------------ | -------------------------------- |
+| main.tf      | VPC and submodule calls          |
+| variables.tf | Inputs                           |
+| outputs.tf   | Values exposed to other modules  |
+| versions.tf  | Terraform / provider constraints |

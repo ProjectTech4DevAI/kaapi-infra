@@ -10,8 +10,6 @@ module "iam" {
   name_prefix = local.name_prefix
 }
 
-# New VPC built by Terraform (kaapi-staging-vpc-main). ECS still runs in the
-# existing VPC given by vpc_id / ecs_subnet_ids until it is moved here.
 module "vpc_main" {
   source = "../../modules/vpc"
 
@@ -20,6 +18,8 @@ module "vpc_main" {
   cidr_block      = var.vpc_cidr
   public_subnets  = var.vpc_public_subnets
   private_subnets = var.vpc_private_subnets
+
+  public_route_cidr_block = var.vpc_public_route_cidr_block
 }
 
 module "ecr" {

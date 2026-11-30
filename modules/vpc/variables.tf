@@ -47,6 +47,17 @@ variable "private_subnets" {
   }
 }
 
+variable "public_route_cidr_block" {
+  description = "Destination CIDR the public route table sends to the Internet Gateway (0.0.0.0/0 for all internet traffic); required when there are public subnets"
+  type        = string
+  default     = null
+
+  validation {
+    condition     = length(var.public_subnets) == 0 || can(cidrhost(var.public_route_cidr_block, 0))
+    error_message = "public_route_cidr_block must be a valid IPv4 CIDR (e.g. 0.0.0.0/0) when public_subnets is set."
+  }
+}
+
 variable "tags" {
   description = "Extra tags for every resource in this module, on top of the provider default tags"
   type        = map(string)
