@@ -116,16 +116,16 @@ ecs_task_definitions = {
 vpc_cidr = "10.0.0.0/16"
 
 vpc_public_subnets = {
-  "public-a" = { cidr_block = "10.0.0.0/20", az = "a" }  # kaapi-staging-vpc-main-public-a
-  "public-b" = { cidr_block = "10.0.16.0/20", az = "b" } # kaapi-staging-vpc-main-public-b
+  "public-a" = { cidr_block = "10.0.1.0/24", az = "a" }  # kaapi-staging-vpc-main-public-a
+  "public-b" = { cidr_block = "10.0.2.0/24", az = "b" } # kaapi-staging-vpc-main-public-b
 }
 
 # Public route table: traffic to this CIDR goes to the Internet Gateway (0.0.0.0/0 = all internet traffic)
 vpc_public_route_cidr_block = "0.0.0.0/0"
 
 vpc_private_subnets = {
-  "private-a" = { cidr_block = "10.0.32.0/20", az = "a" } # kaapi-staging-vpc-main-private-a
-  "private-b" = { cidr_block = "10.0.48.0/20", az = "b" } # kaapi-staging-vpc-main-private-b
+  "private-a" = { cidr_block = "10.0.3.0/24", az = "a" } # kaapi-staging-vpc-main-private-a
+  "private-b" = { cidr_block = "10.0.4.0/24", az = "b" } # kaapi-staging-vpc-main-private-b
 }
 
 ecs_assign_public_ip = true
