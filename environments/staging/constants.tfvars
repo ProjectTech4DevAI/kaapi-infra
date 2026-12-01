@@ -53,6 +53,10 @@ ecs_task_definitions = {
       RESOURCE_CHECK_INTERVAL            = "5"
       RESOURCE_MONITORING_ENABLED        = "True"
       STACK_NAME                         = "kaapi-staging"
+      DEDUP_MODEL_TIMEOUT                = 60
+      DEDUP_MODEL_ATTEMPTS               = 3
+      DEDUP_SEARCH_TIMEOUT               = 5
+      OTEL_ENABLED                       = "True"
     }
 
     secrets = {
@@ -87,7 +91,8 @@ ecs_task_definitions = {
         "FIRST_SUPERUSER_PASSWORD",
         "FRONTEND_HOST",
         "GCP_PROJECT_ID",
-        "GCP_SA_KEY",
+        # TODO: comment for now, so we are moving the GCP_SA_KEY to the secrets manager so secret manager not store the json key so maybe we need to parse this in code level and then use it.. so will enable this after discussion with team.
+        # "GCP_SA_KEY",
         "GCP_VERTEX_API_KEY",
         "GCP_VERTEX_LOCATION",
         "GCS_AUDIO_BUCKET",
@@ -104,9 +109,10 @@ ecs_task_definitions = {
         "SMTP_HOST",
         "SMTP_PASSWORD",
         "SMTP_PORT",
-        "SMTP_SSL",
         "SMTP_TLS",
         "SMTP_USER",
+        "ANTHROPIC_API_KEY",
+        "GOOGLE_AISTUDIO_API_KEY",
       ]
     }
   }
