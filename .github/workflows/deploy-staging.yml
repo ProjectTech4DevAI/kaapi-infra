@@ -18,5 +18,6 @@ permissions:
 jobs:
   staging:
     uses: ./.github/workflows/plan-and-apply.yml
+    secrets: inherit
     with:
       environment: staging
