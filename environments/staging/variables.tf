@@ -1,5 +1,5 @@
 variable "project" {
-  description = "Project name, used in resource names and tags"
+  description = "Project name, the first part of every resource name (<project>-<environment>-...)"
   type        = string
 }
 
@@ -80,12 +80,12 @@ variable "ecs_task_definitions" {
       environment      = optional(map(string), {})
     }))
     environment = optional(map(string), {})
-    secrets = optional(map(object({
-      secret = string
-      key    = optional(string)
-    })), {})
-    execution_role_name = string
-    task_role_name      = string
+    secrets = optional(object({
+      db       = optional(list(string), [])
+      rabbitmq = optional(list(string), [])
+      redis    = optional(list(string), [])
+      config   = optional(list(string), [])
+    }), {})
   }))
   default = {}
 
@@ -100,38 +100,112 @@ variable "ecs_task_definitions" {
   }
 
   validation {
-    condition = alltrue(flatten([
-      for td in values(var.ecs_task_definitions) : [
-        for s in values(td.secrets) : s.secret != "REPLACE_ME" && s.secret != ""
-      ]
-    ]))
-    error_message = "Every ECS secret needs a real Secrets Manager secret name (not REPLACE_ME)."
+    condition = alltrue([
+      for td in values(var.ecs_task_definitions) : length(flatten(values(td.secrets))) == length(distinct(flatten(values(td.secrets))))
+    ])
+    error_message = "An ECS secret name appears in more than one secrets group (or twice in one group)."
   }
 
+}
+
+variable "ecs_db_secret_name" {
+  description = "Secrets Manager secret holding the ECS secrets in the \"db\" group (GitHub variable ECS_DB_SECRET_NAME)"
+  type        = string
+
   validation {
-    condition = alltrue(flatten([
-      for td in values(var.ecs_task_definitions) : [
-        for n in [td.execution_role_name, td.task_role_name] : n != "REPLACE_ME" && n != ""
-      ]
-    ]))
-    error_message = "An ECS execution_role_name or task_role_name is still \"REPLACE_ME\" in constants.tfvars; use the real IAM role name."
+    condition = (var.ecs_db_secret_name != null && var.ecs_db_secret_name != "" && var.ecs_db_secret_name != "REPLACE_ME") || alltrue([
+      for td in values(var.ecs_task_definitions) : length(td.secrets.db) == 0
+    ])
+    error_message = "Some ECS secrets are in the \"db\" group, so ecs_db_secret_name must be a real Secrets Manager secret name."
   }
 }
 
-variable "ecs_private_environment" {
-  description = "Env vars kept out of git (emails, usernames), task definition key => NAME => value; merged into that task definition's environment"
-  type        = map(map(string))
-  default     = {}
-  sensitive   = true
+variable "ecs_rabbitmq_secret_name" {
+  description = "Secrets Manager secret holding the ECS secrets in the \"rabbitmq\" group (GitHub variable ECS_RABBITMQ_SECRET_NAME)"
+  type        = string
 
   validation {
-    condition     = alltrue(flatten([for env in values(var.ecs_private_environment) : [for v in values(env) : v != "REPLACE_ME"]]))
-    error_message = "Some values in ecs_private_environment are still \"REPLACE_ME\"."
+    condition = (var.ecs_rabbitmq_secret_name != null && var.ecs_rabbitmq_secret_name != "" && var.ecs_rabbitmq_secret_name != "REPLACE_ME") || alltrue([
+      for td in values(var.ecs_task_definitions) : length(td.secrets.rabbitmq) == 0
+    ])
+    error_message = "Some ECS secrets are in the \"rabbitmq\" group, so ecs_rabbitmq_secret_name must be a real Secrets Manager secret name."
   }
+}
+
+variable "ecs_redis_secret_name" {
+  description = "Secrets Manager secret holding the ECS secrets in the \"redis\" group (GitHub variable ECS_REDIS_SECRET_NAME)"
+  type        = string
+
+  validation {
+    condition = (var.ecs_redis_secret_name != null && var.ecs_redis_secret_name != "" && var.ecs_redis_secret_name != "REPLACE_ME") || alltrue([
+      for td in values(var.ecs_task_definitions) : length(td.secrets.redis) == 0
+    ])
+    error_message = "Some ECS secrets are in the \"redis\" group, so ecs_redis_secret_name must be a real Secrets Manager secret name."
+  }
+}
+
+variable "ecs_config_secret_name" {
+  description = "Secrets Manager secret holding the ECS secrets in the \"config\" group (GitHub variable ECS_CONFIG_SECRET_NAME)"
+  type        = string
+
+  validation {
+    condition = (var.ecs_config_secret_name != null && var.ecs_config_secret_name != "" && var.ecs_config_secret_name != "REPLACE_ME") || alltrue([
+      for td in values(var.ecs_task_definitions) : length(td.secrets.config) == 0
+    ])
+    error_message = "Some ECS secrets are in the \"config\" group, so ecs_config_secret_name must be a real Secrets Manager secret name."
+  }
+}
+
+variable "ecs_execution_role_name" {
+  description = "Existing IAM role ECS uses to pull images, write logs and read secrets; shared by all task definitions"
+  type        = string
+
+  validation {
+    condition     = var.ecs_execution_role_name != "" && var.ecs_execution_role_name != "REPLACE_ME"
+    error_message = "ecs_execution_role_name must be the real IAM role name (GitHub variable ECS_EXECUTION_ROLE_NAME)."
+  }
+}
+
+variable "ecs_task_role_name" {
+  description = "Existing IAM role the app code inside the containers uses; shared by all task definitions"
+  type        = string
+
+  validation {
+    condition     = var.ecs_task_role_name != "" && var.ecs_task_role_name != "REPLACE_ME"
+    error_message = "ecs_task_role_name must be the real IAM role name (GitHub variable ECS_TASK_ROLE_NAME)."
+  }
+}
+
+variable "vpc_cidr" {
+  description = "IPv4 CIDR block of the Terraform-managed VPC (kaapi-staging-vpc-main)"
+  type        = string
+}
+
+variable "vpc_public_subnets" {
+  description = "Public subnets of vpc-main, short name => { cidr_block, az }; they route to the internet through the Internet Gateway"
+  type = map(object({
+    cidr_block = string
+    az         = string # zone letter in the region, e.g. "a"
+  }))
+  default = {}
+}
+
+variable "vpc_public_route_cidr_block" {
+  description = "Destination CIDR the public route table of vpc-main sends to the Internet Gateway, e.g. 0.0.0.0/0"
+  type        = string
+}
+
+variable "vpc_private_subnets" {
+  description = "Private subnets of vpc-main, short name => { cidr_block, az }; no internet route (no NAT gateway)"
+  type = map(object({
+    cidr_block = string
+    az         = string # zone letter in the region, e.g. "a"
+  }))
+  default = {}
 }
 
 variable "vpc_id" {
-  description = "Existing VPC the ECS tasks run in"
+  description = "Existing VPC (not vpc-main) the ECS tasks run in"
   type        = string
 
   validation {

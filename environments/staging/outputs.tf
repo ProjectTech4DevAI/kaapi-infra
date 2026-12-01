@@ -44,3 +44,15 @@ output "monitoring" {
     alarm_names        = module.cloudwatch.alarm_names
   }
 }
+
+output "vpc_main" {
+  description = "kaapi-staging-vpc-main: VPC, subnet, Internet Gateway and route table IDs"
+  value = {
+    vpc_id                 = module.vpc_main.vpc_id
+    public_subnet_ids      = module.vpc_main.public_subnet_ids
+    private_subnet_ids     = module.vpc_main.private_subnet_ids
+    internet_gateway_id    = module.vpc_main.internet_gateway_id
+    public_route_table_id  = module.vpc_main.public_route_table_id
+    private_route_table_id = module.vpc_main.private_route_table_id
+  }
+}
