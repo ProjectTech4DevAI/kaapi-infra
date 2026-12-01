@@ -116,7 +116,7 @@ ecs_task_definitions = {
 vpc_cidr = "10.0.0.0/16"
 
 vpc_public_subnets = {
-  "public-a" = { cidr_block = "10.0.1.0/24", az = "a" }  # kaapi-staging-vpc-main-public-a
+  "public-a" = { cidr_block = "10.0.1.0/24", az = "a" } # kaapi-staging-vpc-main-public-a
   "public-b" = { cidr_block = "10.0.2.0/24", az = "b" } # kaapi-staging-vpc-main-public-b
 }
 
