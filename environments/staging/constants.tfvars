@@ -138,8 +138,8 @@ ecs_assign_public_ip = true
 ecs_services = {
   "backend-celery-service" = {
     task_definition    = "backend-celery"
-    min_tasks          = 1
-    max_tasks          = 1
+    min_tasks          = 0
+    max_tasks          = 0
     cpu_target_percent = 70
   }
 }
