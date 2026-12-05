@@ -1,11 +1,17 @@
-variable "project" {
-  description = "Project name, the first part of every resource name (<project>-<environment>-...)"
+variable "product" {
+  description = "Product name, the first part of every resource name (<product>-<environment>-...)"
   type        = string
 }
 
 variable "environment" {
   description = "Environment name (staging, prod, ...)"
   type        = string
+}
+
+variable "managed_by" {
+  description = "Tag value for ManagedBy; e.g. Terraform etc."
+  type        = string
+  default     = "Terraform"
 }
 
 variable "aws_region" {
