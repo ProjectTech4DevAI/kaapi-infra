@@ -1,5 +1,5 @@
-product     = "Kaapi"
-environment = "Production"
+product     = "kaapi"
+environment = "production"
 managed_by  = "Terraform"
 
 # ECS
