@@ -32,7 +32,7 @@ ecs_task_definitions = {
 
       "evaluations-celery" : {
         image_repository = "backend-repo"
-        command          = ["uv", "run", "celery", "-A", "app.celery.celery_app", "worker", "--queues=evaluations", "--concurrency=2", "--loglevel=info"]
+        command          = ["uv", "run", "celery", "-A", "app.celery.celery_app", "worker", "--pool=gevent", "--queues=evaluations", "--concurrency=10", "--loglevel=info"]
       }
     }
 
