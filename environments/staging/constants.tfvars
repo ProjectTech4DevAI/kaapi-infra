@@ -1,5 +1,6 @@
-project     = "kaapi"
-environment = "staging"
+product     = "Kaapi"
+environment = "Staging"
+managed_by  = "Terraform"
 
 # ECS
 ecs_container_insights = "disabled" # enabled | enhanced | disabled (enabled/enhanced add CloudWatch cost)
@@ -48,7 +49,6 @@ ecs_task_definitions = {
       DOCKER_IMAGE_FRONTEND              = "frontend"
       ENVIRONMENT                        = "staging"
       MEMORY_THRESHOLD_PERCENT           = "75.0"
-      OTEL_ENABLED                       = "true"
       PROJECT_NAME                       = "Kaapi"
       RESOURCE_CHECK_INTERVAL            = "5"
       RESOURCE_MONITORING_ENABLED        = "True"
@@ -91,8 +91,7 @@ ecs_task_definitions = {
         "FIRST_SUPERUSER_PASSWORD",
         "FRONTEND_HOST",
         "GCP_PROJECT_ID",
-        # TODO: comment for now, so we are moving the GCP_SA_KEY to the secrets manager so secret manager not store the json key so maybe we need to parse this in code level and then use it.. so will enable this after discussion with team.
-        # "GCP_SA_KEY",
+        "GCP_SA_KEY",
         "GCP_VERTEX_API_KEY",
         "GCP_VERTEX_LOCATION",
         "GCS_AUDIO_BUCKET",

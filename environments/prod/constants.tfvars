@@ -1,5 +1,6 @@
-project     = "kaapi"
-environment = "production"
+product     = "Kaapi"
+environment = "Production"
+managed_by  = "Terraform"
 
 # ECS
 ecs_container_insights = "enabled" # enabled | enhanced | disabled (enabled/enhanced add CloudWatch cost)

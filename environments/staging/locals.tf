@@ -1,9 +1,9 @@
 locals {
-  name_prefix = "${var.project}-${var.environment}"
+  name_prefix = "${var.product}-${var.environment}"
 
   common_tags = {
-    Product     = "Kaapi"
+    Product     = var.product
     Environment = var.environment
-    ManagedBy   = "terraform"
+    ManagedBy   = var.managed_by
   }
 }
