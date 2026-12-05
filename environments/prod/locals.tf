@@ -2,7 +2,7 @@ locals {
   name_prefix = "${var.product}-${var.environment}"
 
   common_tags = {
-    Product     = var.product
+    Product     = "Kaapi"
     Environment = var.environment
     ManagedBy   = var.managed_by
   }
